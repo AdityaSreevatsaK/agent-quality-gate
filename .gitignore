@@ -26,7 +26,7 @@ tests/fixtures/calculator_cli_failure_synthetic.json
 **/.*.aqg-backup-*/
 **/.*.aqg-stage-*/
 **/.*.aqg-update.lock
-# The same, made before the rename from AEA
+# The same, from earlier versions
 **/.*.aea-backup-*/
 **/.*.aea-stage-*/
 **/.*.aea-update.lock

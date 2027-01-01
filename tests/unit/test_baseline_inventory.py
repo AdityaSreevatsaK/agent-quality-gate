@@ -63,7 +63,7 @@ def test_inventory_ignores_nonmatching_and_incomplete_backup_containers(tmp_path
     assert (unrelated / "previous").is_dir()
 
 
-def test_backup_and_lock_from_before_the_rename_are_still_respected(tmp_path: Path):
+def test_backup_and_lock_from_earlier_versions_are_still_respected(tmp_path: Path):
     runs, fresh, current = fixture_paths(tmp_path)
     old_backup = tmp_path / ".approved.aea-backup-100" / "previous"
     old_backup.mkdir(parents=True)
