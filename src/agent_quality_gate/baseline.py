@@ -34,7 +34,7 @@ def retained_backup_paths(baseline: Path) -> list[Path]:
     parent = baseline.parent
     if not parent.is_dir():
         return []
-    # Backups made before the project was renamed from AEA are listed too.
+    # Backups made by earlier versions are listed too.
     prefixes = (f".{baseline.name}.aqg-backup-", f".{baseline.name}.aea-backup-")
     found: list[Path] = []
     for candidate in parent.iterdir():
@@ -135,7 +135,7 @@ def _update_lock(target: Path) -> Iterator[None]:
     Locks are not automatically broken, including after an interrupted process.
     The operator can inspect and remove a stale lock manually when no writer runs.
     """
-    # A lock left by an update from before the rename still means the baseline may be incomplete.
+    # A lock left by an earlier version still means the baseline may be incomplete.
     old_lock = target.with_name(f".{target.name}.aea-update.lock")
     if os.path.lexists(old_lock):
         raise ValueError(f"baseline update already in progress or lock retained at {old_lock}")
