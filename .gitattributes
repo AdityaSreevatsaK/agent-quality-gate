@@ -1,0 +1,2 @@
+# The wheel must bundle identical templates on every platform.
+src/agent_quality_gate/template/* text eol=lf

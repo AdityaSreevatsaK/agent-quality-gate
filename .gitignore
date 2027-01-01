@@ -1,0 +1,43 @@
+.venv/
+__pycache__/
+*.pyc
+runs/
+.pytest_cache/
+.ruff_cache/
+spikes/
+runs-*/
+comparison*.md
+.idea/
+
+# Build artefacts
+dist/
+build/
+*.egg-info/
+
+# Local environment settings
+.env
+
+# Fixtures generated and removed by scripts/run_checks.py
+tests/fixtures/calculator_capture_content.json
+tests/fixtures/calculator_cli_success_synthetic.json
+tests/fixtures/calculator_cli_failure_synthetic.json
+
+# Locally saved baseline versions and temporary update artefacts
+**/.*.aqg-backup-*/
+**/.*.aqg-stage-*/
+**/.*.aqg-update.lock
+# The same, made before the rename from AEA
+**/.*.aea-backup-*/
+**/.*.aea-stage-*/
+**/.*.aea-update.lock
+
+# Local demonstration outputs (review before sharing)
+demo-output/
+demo-outputs/
+
+# Synthetic adoption rehearsal outputs (review before sharing)
+pilot-rehearsal-output/
+pilot-outputs/
+
+# Optional locally retained standalone integration evidence
+integration-evidence/

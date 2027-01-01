@@ -1,0 +1,3 @@
+# Run settings for `aqg run` and `aqg check --config examples/expense/aqg.toml`; flags on the command line win.
+adapter = "langgraph"
+agent = "examples.expense.agent:build_agent"

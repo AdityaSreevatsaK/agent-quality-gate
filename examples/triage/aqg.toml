@@ -1,0 +1,5 @@
+# Run settings for `aqg run` and `aqg check --config examples/triage/aqg.toml`; flags on the command line win.
+adapter = "langgraph"
+agent = "examples.triage.agent:build_agent"
+input_map = "examples.triage.agent:to_input"
+output_map = "examples.triage.agent:from_output"

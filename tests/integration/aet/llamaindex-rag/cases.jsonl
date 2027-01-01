@@ -1,0 +1,5 @@
+{"id": "returns-window", "input": "returns policy unused", "output_contains": ["\"status\": 200", "[returns]", "within 30 days", "\"source_ids\": [\"returns\""]}
+{"id": "refund-method", "input": "refunds original payment", "output_contains": ["\"status\": 200", "[returns]", "original payment method", "\"source_ids\": [\"returns\""]}
+{"id": "shipping-time", "input": "shipping warehouse confirmation", "output_contains": ["\"status\": 200", "[shipping]", "within two business days", "\"source_ids\": [\"shipping\""]}
+{"id": "support-hours", "input": "customer support hours", "output_contains": ["\"status\": 200", "[support]", "Monday through Friday", "09:00 to 17:00", "\"source_ids\": [\"support\""]}
+{"id": "no-evidence", "input": "xylophone quasar", "expected_output": "{\"status\": 200, \"answer\": \"No relevant passages were found in the local knowledge base.\", \"source_ids\": []}"}
