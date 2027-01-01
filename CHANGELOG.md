@@ -4,6 +4,10 @@ Version headings are development milestones, not approved releases. AQG was call
 
 ## Unreleased (development branch)
 
+### January 2027
+
+- AQG is now licensed under the [MIT licence](LICENSE). The wheel includes the licence text and its SPDX metadata, and the distribution check verifies both. This is not a release approval, and third-party licence review is still outstanding.
+
 ### December 2026
 
 - **Renamed to Agent Quality Gate (AQG), behaviour change:** the command is now `aqg`, the import package `agent_quality_gate` and the distribution `agent-quality-gate`. The old names have no aliases. Environment variables are now `AQG_BROWSER` and `AQG_MODEL_ID`, the offline judge is `mockllm/aqg-judge-double`, run logs record `aqg_version` instead of `accelerator_version`, and baseline backup, lock and staging names and CI artefact names start with `aqg`. Existing baselines stay readable, with two strict exceptions that need a new baseline: see [baselines from before the rename](docs/USAGE.md#baselines-from-before-the-rename).
