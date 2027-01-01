@@ -3,6 +3,8 @@ name = "agent-quality-gate"
 version = "2.2.0"
 description = "Local-first evaluation, tracing and regression checks for agentic AI applications"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
     { name = "Aditya Sreevatsa K" }
 ]

@@ -25,7 +25,7 @@ These are self-authored, synthetic engineering tests. Public vulnerability feeds
 | Existing independent LangGraph application pilot | Not done | An engineer outside AQG's development |
 | Measured onboarding effort and regression evidence | Not done | Those engineers and team reviewers |
 | Live Strands/LangGraph provider runs: errors, latency, rate limits, usage and cost | Not done | Authorised engineers with approved credentials, outside the no-cost CI |
-| Licence permissions, confidential-data policy, Windows NTFS permissions, retention and provider access | Not approved | Authorised security, licence and data owners |
+| Third-party licence permissions, confidential-data policy, Windows NTFS permissions, retention and provider access | Not approved | Authorised security, licence and data owners |
 | Final release decision for the reviewed commit | Not approved | Authorised release owner |
 
 **No independent engineers or approved security reviewers are currently available.** They cannot be replaced with a synthetic rehearsal or an automated sign-off. These conditions are deferred, not waived.
@@ -33,7 +33,7 @@ These are self-authored, synthetic engineering tests. Public vulnerability feeds
 ## Exact next steps when reviewers are available
 
 1. Ask the two independent engineers to use [the step-by-step guide](STEP_BY_STEP.md) on their existing Strands and LangGraph applications with **approved synthetic inputs**. Record actual setup effort and regression results in [the pilot worksheet](PILOT_EVIDENCE_TEMPLATE.md).
-2. Give the authorised reviewers [the security approval worksheet](SECURITY_APPROVAL_HANDOFF.md) and CI evidence. Require written decisions on package licences, data handling, access, retention and permitted deployment scope.
+2. Give the authorised reviewers [the security approval worksheet](SECURITY_APPROVAL_HANDOFF.md) and CI evidence. Require written decisions on third-party package licences, data handling, access, retention and permitted deployment scope.
 3. Obtain an explicit release-owner decision referencing a **newly verified `dev` commit** and its green CI run. Only then consider a release PR to `master`, a version tag or distribution.
 
 **Until all three steps are completed:** Do not merge `dev` into `master` as a release, tag a release, publish a package, evaluate confidential data or claim independent adoption.

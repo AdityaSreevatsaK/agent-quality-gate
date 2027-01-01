@@ -53,8 +53,9 @@ This does not cover Linux, Python 3.12, live providers or the AET integration ch
 | Exit codes for incomplete evaluations | Implemented; covered by offline tests | cli.py, worker.py; `sys.exit()` and unhandled exceptions from evaluated code exit 2. |
 | CI evidence retention | Configured in the workflow | [Actions housekeeping](ACTIONS_HOUSEKEEPING.md): 7 days for security evidence, 1 day for routine summaries. Record evidence needed for longer before it expires. |
 | Ship-decision example | Implemented; covered by offline tests | [Scripted baseline and candidate](../examples/ship_decision/README.md) over the same 20 cases: higher overall score, blocked by the strict gate. Planted bug, no model involved. |
+| Project licence | MIT | [LICENSE](../LICENSE), included in the wheel. Covers AQG only; review of third-party dependency licences is still outstanding. |
 | Studio / graphical workflow | Planned, not implemented | Reuse shared config, draft validation, supervisor, evaluator and reports. |
-| Enterprise deployment / approved independent use | Not approved | Independent engineers, authorised security/licence/data reviewers, operational and release owner decisions required. |
+| Enterprise deployment / approved independent use | Not approved | Independent engineers, authorised security/third-party licence/data reviewers, operational and release owner decisions required. |
 
 ## Design lessons
 
@@ -70,7 +71,7 @@ This does not cover Linux, Python 3.12, live providers or the AET integration ch
 ## Remaining engineering work
 
 1. **P0 ongoing:** keep evidence integrity intact. Known limits: scorer fingerprints do not cover modules a scorer imports, and only dataset and drafting inputs are size-capped (64 MiB); other local files, such as configuration, judge files and scorer source, are trusted inputs without a cap. Preserve old semantics through explicit versioned options. Verify any finding against current code before starting.
-2. **P1:** independent two-framework pilot, actual developer timecards and defect detection evidence, documented release/security/licence/data approvals, Windows ACL and retention procedure, branch protection and explicit licence decision. No confidential or paid runs without approval. Continue monitoring SDK/fork advisories.
+2. **P1:** independent two-framework pilot, actual developer timecards and defect detection evidence, documented release/security/third-party licence/data approvals, Windows ACL and retention procedure, and branch protection. No confidential or paid runs without approval. Continue monitoring SDK/fork advisories.
 3. **P2:** richer dataset templates, review workflow, category/negative/boundary coverage and optional assisted draft generation. Never automatically approve generated expectations. Improve field-level extraction contracts and CLI diagnostics from real developer feedback.
 4. **P3:** local-first Studio MVP: local browser UI, shared versioned settings, dataset review, supervised worker and report/compare views. No hosted service, database, multi-user auth or new paid dependency by default; validate architecture and security boundary before implementation. Trusted loopback UI is not a sandbox.
 5. **P4:** broader adapters, approved provider integration, robust process/worker isolation and enterprise controls only when independently justified. No promotion until [release decision](RELEASE_DECISION.md) conditions are met.

@@ -147,7 +147,7 @@ Examples are **illustrative engineering contracts**, not evidence that those sce
 - `scripts/check_examples.py`: eight full deterministic CLI smoke scenarios; `--quick` for short jobs.
 - `scripts/verify_regression_gate.py`: approved baseline, matching agent, intentionally broken agent, and baseline-integrity assertions.
 - `scripts/check_privacy_e2e.py`: synthetic sentinel against both adapters, with explicit-capture control.
-- `scripts/check_distribution.py`: isolated wheel installation and CLI-template/export checks.
+- `scripts/check_distribution.py`: isolated wheel installation, bundled licence and CLI-template/export checks.
 - `scripts/dependency_inventory.py` and `docs/DEPENDENCY_SECURITY_REVIEW.md`: offline locked source/hash inventory. SHA checks are not a CVE or licence clearance; run a dated external advisory and legal review separately.
 - `scripts/audit_public_advisories.py`: pinned public pip-audit scan; JSON and Markdown reports explicitly flag findings and never mark security approval. Incomplete scans fail; known findings are evidence for manual triage and not an automatic release waiver.
 - `scripts/benchmark_agent_evaluations.py`: synthetic independent-app public-CLI wall-clock, clean rerun and planted regression measurement. Its JSON/Markdown are *technical observations*, never measured engineer productivity. The release CI uploads summary files only, not run logs or traces.
