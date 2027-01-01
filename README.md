@@ -47,3 +47,7 @@ To test AQG without bringing an application, [generate and evaluate AET tool and
 The shipped examples are synthetic, not evidence of adoption by other teams. Real agent integration requires the application's code and test cases. Security approval is required before testing confidential data. Default redaction still leaves some identifiers and paths in reports.
 
 The [synthetic invoice extraction example](examples/document_extraction/README.md) demonstrates field-level structured checks and deliberate regressions. AQG Studio is planned, not shipped. The repository owner may explicitly approve synchronising `master` from a CI-verified `dev` commit; that is not a release approval.
+
+## Licence
+
+AQG is available under the [MIT licence](LICENSE). Its dependencies keep their own licences.

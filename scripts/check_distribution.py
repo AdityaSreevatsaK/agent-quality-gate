@@ -39,6 +39,12 @@ def verify_wheel(wheel: Path) -> None:
                 raise AssertionError(f"Wheel template differs from source: {rel}")
         if not any(name.endswith(".dist-info/entry_points.txt") for name in items):
             raise AssertionError("Wheel missing CLI entry point metadata")
+        licences = [name for name in items if name.endswith(".dist-info/licenses/LICENSE")]
+        if len(licences) != 1 or zipped.read(licences[0]) != (ROOT / "LICENSE").read_bytes():
+            raise AssertionError("Wheel licence text is missing or differs from source")
+        metadata = next(name for name in items if name.endswith(".dist-info/METADATA"))
+        if "License-Expression: MIT" not in zipped.read(metadata).decode("utf-8").splitlines():
+            raise AssertionError("Wheel metadata is missing the MIT licence expression")
 
 
 def main() -> None:
@@ -118,7 +124,7 @@ def main() -> None:
         if "<script>" in output or "&lt;script&gt;" not in output:
             raise AssertionError("Installed CLI HTML exporter failed to escape source text")
 
-        print("PASS: built wheel, isolated install, CLI help/init/doctor/backups, and HTML export escaping")
+        print("PASS: built wheel, licence, isolated install, CLI help/init/doctor/backups, and HTML export escaping")
 
 
 if __name__ == "__main__":
