@@ -91,22 +91,25 @@ endings are normalised, and neither paths nor source text are recorded.
   scoring logic in the scorer's own module and review the rest separately.
 
 
-### Baselines from before the rename
+### Baselines from earlier versions
 
-AQG was called AEA (`aea`, `agent_accelerator`) before its rename in December 2026. Strict and non-strict baselines made under the old name still compare normally, and any TOML file name works with `--config`. The exceptions:
+Baselines recorded by earlier versions stay readable. Some cases need a new strict baseline, including:
 
-- **Custom scorers in strict mode:** changing `agent_accelerator` imports to `agent_quality_gate` in a scorer's
-  file changes its source fingerprint, so the comparison exits 1 and names the scorer. Review the change, then
-  record a new strict baseline.
-- **Offline judge in strict mode:** the judge is now `mockllm/aqg-judge-double`, so a strict baseline judged by
-  the old double is refused with `strict evaluation policies differ`. Record a new one. The old judge name is
-  not recognised, and a run that uses it gets judge errors, not passes.
-- **Environment variables:** `AEA_BROWSER` is ignored; set `AQG_BROWSER`. The live calculator example and new
-  starter agents read `AQG_MODEL_ID`, and otherwise use their default model. Starter agents that you already
-  created keep reading `AEA_MODEL_ID`.
-- **Interrupted updates:** `aqg backups` also lists old `.NAME.aea-backup-*` folders, and an update is refused
-  while an old `.NAME.aea-update.lock` remains. Reads do not follow an old handover pointer, so recover the
-  baseline [manually](OPERATIONAL_READINESS.md#aqg-stopped-unexpectedly-manual-recovery) first.
+- **Custom scorers:** any edit to a scorer's file, including a changed import, changes its source fingerprint, so
+  the comparison exits 1 and names the scorer. Review the change, then record a new strict baseline.
+- **Offline judge:** the offline judge is `mockllm/aqg-judge-double`. A strict baseline recorded with a different
+  judge is refused with `strict evaluation policies differ`.
+
+`aqg backups` also lists backup folders left by earlier versions, and an update is refused while a lock from an
+earlier version remains; the error names the lock file. Reads do not follow a handover pointer from an earlier
+version, so recover the baseline [manually](OPERATIONAL_READINESS.md#aqg-stopped-unexpectedly-manual-recovery) first.
+
+
+### Environment variables
+
+- `AQG_BROWSER`: the browser that prints PDF exports. Without it, AQG looks for an installed one.
+- `AQG_MODEL_ID`: the Bedrock model for the live calculator example and starter agents. Without it, they use their
+  default model.
 
 
 ### Execution limits and input size
